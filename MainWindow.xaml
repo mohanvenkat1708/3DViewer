@@ -1,0 +1,42 @@
+﻿<Window x:Class="_3dviewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_3dviewer"
+        mc:Ignorable="d"
+        Title="The Text Viewer" Height="450" Width="800">
+
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button 
+            Name="OpenFileButton"
+            Grid.Row="0" 
+            Width="Auto"
+            HorizontalAlignment="Left"
+            Margin="5px"
+            Padding="3px"
+            Background="AliceBlue"
+            Command="{Binding OpenFileCommand}"
+            Content="Open File" 
+            ToolTip="Open a Text File"/>
+
+        <TextBox
+            Name="TextDisplay"
+            Grid.Row="1"
+            HorizontalAlignment="Stretch"
+            Margin="5px"
+            IsReadOnly="True"
+            Text="{Binding FileContent}" />
+
+
+    </Grid>
+</Window>
